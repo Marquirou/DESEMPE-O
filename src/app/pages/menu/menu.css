@@ -1,0 +1,160 @@
+.content-wrapper {
+  max-width: 1200px; margin: 0 auto; padding: 20px 40px 60px;
+  
+  &.decorated-bg {
+    background-image: 
+      radial-gradient(circle at 10% 20%, rgba(secondary, 0.05) 0%, transparent 20%),
+      radial-gradient(circle at 90% 80%, rgba(accent, 0.05) 0%, transparent 20%);
+  }
+}
+
+.intro-header {
+  text-align: center; margin-bottom: 50px;
+  h1 { font-size: 2.5rem; margin-bottom: 10px; color: #333; }
+  p { font-size: 1.1rem; color: #666; max-width: 600px; margin: 0 auto; }
+}
+
+/* --- GRID DE TARJETAS --- */
+.menu-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsive */
+  gap: 30px;
+}
+
+.style-card {
+  background: white; border-radius: 20px; overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative; border: 1px solid rgba(0,0,0,0.02);
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(primary, 0.15);
+  }
+
+  .card-badge {
+    position: absolute; top: 15px; right: 15px;
+    background: primary; color: white; font-size: 0.7rem; font-weight: bold;
+    padding: 4px 10px; border-radius: 10px; z-index: 10;
+    
+    &.mobile-focus { background: secondary; }
+    &.ecommerce-focus { background: accent; }
+    &.ux-focus { background: #00c853; }
+  }
+}
+
+/* --- LA MAGIA: SIMULACIÓN DE NAVEGADOR --- */
+.preview-window {
+  background: #eef1f6;
+  border-bottom: 1px solid #eee;
+  padding: 10px;
+  
+  .fake-browser-header {
+    display: flex; gap: 5px; margin-bottom: 10px;
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .red { background: #ff5f56; }
+    .yellow { background: #ffbd2e; }
+    .green { background: #27c93f; }
+  }
+
+  .fake-viewport {
+    background: white; border-radius: 8px; height: 140px; width: 100%;
+    position: relative; overflow: hidden; /* Importante para simular cortes */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    
+    /* Placeholders genéricos */
+    .mini-logo { font-weight: 900; color: primary; font-size: 0.8rem; }
+    .mini-content-placeholder {
+      height: 60px; width: 80%; background: #f0f0f0; margin: 20px auto; border-radius: 4px;
+    }
+  }
+}
+
+/* --- ESTILOS ESPECÍFICOS DE MINI-MENÚS --- */
+
+/* 1. Clásico */
+.mini-nav-classic {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 15px; border-bottom: 1px solid #eee;
+  .mini-links {
+    display: flex; gap: 8px; font-size: 0.6rem; color: #555;
+    span.active { color: primary; font-weight: bold; }
+  }
+}
+
+/* 2. Hamburger */
+.mobile-bg { background: #fff; }
+.mini-nav-hamburger {
+  padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee;
+  .hamburger-icon {
+    display: flex; flex-direction: column; gap: 3px;
+    span { width: 15px; height: 2px; background: #333; border-radius: 2px; }
+  }
+}
+.drawer-simulation {
+  position: absolute; top: 35px; left: 0; width: 60%; height: 100%;
+  background: #333; padding: 15px;
+  .drawer-link { color: white; font-size: 0.6rem; margin-bottom: 8px; opacity: 0.8; }
+}
+
+/* 3. Mega Menu (Hover effect simulado) */
+.mega-trigger { cursor: pointer; color: accent !important; font-weight: bold; }
+.mega-panel {
+  position: absolute; top: 36px; left: 0; width: 100%; height: 80px;
+  background: white; border-top: 2px solid accent; z-index: 5;
+  display: flex; padding: 10px; gap: 10px; box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+  
+  /* Animación simulada */
+  animation: slideDown 3s infinite; 
+
+  .col { 
+    flex: 1; display: flex; flex-direction: column; gap: 2px; font-size: 0.5rem;
+    strong { color: primary; margin-bottom: 2px; }
+    span { color: #999; }
+    &.img-col { background: #ffebee; border-radius: 4px; }
+  }
+}
+
+/* 4. Sticky */
+.scroll-bg { overflow-y: hidden; position: relative; }
+.mini-nav-sticky {
+  position: absolute; top: 0; width: 100%; padding: 8px 15px;
+  background: rgba(255, 255, 255, 0.85); /* Glass effect */
+  backdrop-filter: blur(2px);
+  display: flex; justify-content: space-between; align-items: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  z-index: 10;
+  border-bottom: 1px solid rgba(primary, 0.1);
+  
+  .mini-btn-nav { background: primary; color: white; font-size: 0.5rem; padding: 3px 8px; border-radius: 10px; }
+}
+.content-scroll {
+  padding-top: 40px; padding-left: 15px;
+  .text-lines { height: 6px; width: 70%; background: #eee; margin-bottom: 8px; border-radius: 2px; }
+  /* Animación para simular el scroll */
+  animation: fakeScroll 4s infinite linear;
+}
+
+/* --- CARD TEXT --- */
+.card-content {
+  padding: 25px;
+  h3 { font-size: 1.1rem; margin: 0 0 10px 0; color: primary; }
+  p { font-size: 0.85rem; color: #666; line-height: 1.5; margin-bottom: 15px; min-height: 40px;}
+  
+  .pros-list {
+    list-style: none; padding: 0; margin: 0;
+    li { font-size: 0.8rem; margin-bottom: 6px; color: #555; }
+  }
+}
+
+/* ANIMACIONES KEYFRAMES */
+@keyframes slideDown {
+  0%, 45% { opacity: 0; transform: translateY(-5px); visibility: hidden; }
+  50%, 95% { opacity: 1; transform: translateY(0); visibility: visible; }
+}
+
+@keyframes fakeScroll {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0); }
+}

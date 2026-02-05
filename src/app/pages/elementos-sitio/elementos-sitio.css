@@ -1,0 +1,127 @@
+@mixin soft-shadow {
+  box-shadow: 0 10px 30px -5px rgba($primary-purple, 0.15);
+}
+
+.content-wrapper {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+  position: relative; /* Para decoración de fondo */
+
+  /* Decoración de fondo "Blobs" */
+  &.decorated-bg::before {
+    content: ''; position: absolute; top: -50px; left: -100px; width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(accent-pink,0.1) 0%, rgba(primary-purple,0) 70%);
+    z-index: -1; border-radius: 50%; filter: blur(40px);
+  }
+   &.decorated-bg::after {
+    content: ''; position: absolute; bottom: 100px; right: -100px; width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(soft-blue,0.15) 0%, rgba(primary-purple,0) 70%);
+    z-index: -1; border-radius: 50%; filter: blur(50px);
+  }
+}
+
+.intro-header {
+  text-align: center; margin-bottom: 50px;
+  h1 { 
+    font-size: 2.8rem; color: text-dark; margin-bottom: 15px; 
+    background: linear-gradient(to right, primary-purple, text-dark); -webkit-background-clip: text; -webkit-text-fill-color: darkmagenta;
+  }
+  p { font-size: 1.2rem; color: text-muted; max-width: 700px; margin: 0 auto; }
+}
+
+/* --- ESTRUCTURA DE BLOQUES (Anatomía) --- */
+.landing-anatomy-container {
+  display: flex; flex-direction: column; gap: 40px; padding-bottom: 60px;
+}
+
+.anatomy-block {
+  background: white;
+  border-radius: 25px; /* Bordes muy redondeados :3 */
+  padding: 30px;
+  position: relative;
+  @include soft-shadow;
+  border: 2px solid transparent;
+  transition: transform 0.3s ease;
+
+  &:hover { transform: translateY(-5px); }
+
+  /* Etiquetas de colores para cada bloque */
+  .block-label {
+    position: absolute; top: -15px; left: 30px;
+    background: primary-purple; color: white; padding: 8px 20px;
+    border-radius: 20px; font-weight: 700; font-size: 0.9rem;
+    box-shadow: 0 4px 10px rgba(primary-purple, 0.3);
+  }
+
+  /* Colores específicos por bloque */
+  &.hero-block .block-label { background: linear-gradient(to right, primary-purple, accent-pink); }
+  &.benefits-block .block-label { background: linear-gradient(to right, soft-blue, primary-purple); }
+  &.proof-block .block-label { background: linear-gradient(to right, #ffb74d, accent-pink); }
+  &.cta-block .block-label { background: linear-gradient(to right, accent-pink, primary-purple); }
+
+  .flex-layout {
+    display: flex; gap: 40px; align-items: center; margin-top: 20px;
+    &.reverse { flex-direction: row-reverse; }
+    @media (max-width: 768px) { flex-direction: column !important; }
+  }
+}
+
+/* --- MINI PREVISUALIZACIONES (Visuales Bonitos) --- */
+.mini-preview {
+  flex: 1; min-width: 300px; background: #f0f4f8; border-radius: 20px; padding: 25px;
+  display: flex; flex-direction: column; gap: 15px;
+  border: 3px dashed #d1c4e9;
+
+  /* Hero Preview Styles */
+  &.hero-preview {
+    background: linear-gradient(135deg, #ede7f6 0%, #ffffff 100%);
+    text-align: center; align-items: center;
+    .mini-text.headline { font-weight: 900; color: primary-purple; font-size: 1.2rem; }
+    .mini-btn { background: accent-pink; color: white; padding: 10px 25px; border-radius: 25px; font-size: 0.9rem; font-weight: bold; }
+    .mini-img-placeholder { width: 80%; height: 100px; background: #d1c4e9; border-radius: 15px; margin-top: 10px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; }
+  }
+
+  /* Benefits Preview Styles */
+  &.benefits-preview {
+     background: white; display: flex; flex-direction: row; justify-content: space-around;
+     .benefit-item { text-align: center; 
+        .icon { font-size: 2.5rem; display: block; margin-bottom: 5px; filter: drop-shadow(0 5px 10px rgba(soft-blue,0.3)); }
+        .txt { font-weight: 700; color: text-dark; font-size: 0.9rem; }
+     }
+  }
+
+  /* Proof Preview Styles */
+  &.proof-preview {
+    background: #fffde7;
+    .testimonial-bubble { background: white; padding: 15px; border-radius: 15px 15px 15px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.05); font-style: italic; color: text-muted; }
+    .logos-row { display: flex; gap: 15px; justify-content: center; opacity: 0.6;
+      .logo-placeholder { font-weight: 900; color: #ccc; font-size: 1.2rem; }
+    }
+  }
+
+   /* CTA Preview Styles */
+   &.cta-preview {
+    background: linear-gradient(to right, primary-purple, accent-pink); color: grey;
+    text-align: center; align-items: center; border: none;
+    .mini-text.headline-small { font-weight: 900; font-size: 1.3rem; }
+    .mini-btn.big-pulse { background: white; color: accent-pink; padding: 12px 30px; border-radius: 30px; font-weight: 900; animation: pulse 2s infinite; }
+    .mini-text.small-note { font-size: 0.8rem; opacity: 0.8; }
+  }
+}
+
+/* --- CAJAS DE EXPLICACIÓN --- */
+.explanation-box {
+  flex: 1.2;
+  .function-title { font-weight: 800; font-size: 1.1rem; color: primary-purple; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;}
+  p { color: text-muted; line-height: 1.6; margin-bottom: 20px; }
+  
+  .examples-list {
+    background: #f9fbe7; /* Un fondo amarillento muy suave para los ejemplos */
+    padding: 20px; border-radius: 15px;
+    span { font-weight: 700; color: #827717; display: block; margin-bottom: 10px; }
+    ul { padding-left: 20px; margin: 0; color: text-dark;
+      li { margin-bottom: 8px; }
+    }
+  }
+}

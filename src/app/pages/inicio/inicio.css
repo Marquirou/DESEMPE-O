@@ -1,0 +1,49 @@
+.content-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  padding: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.info-card {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+
+  .icon-header {
+    font-size: 2rem;
+    margin-bottom: 15px;
+  }
+
+  h2 {
+    color: primary-color;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    border-bottom: 2px solid bg-light;
+    padding-bottom: 10px;
+  }
+
+  p {
+    color: text-light;
+    line-height: 1.6;
+    margin-bottom: 15px;
+  }
+
+  ul {
+    padding-left: 20px;
+    color: text-dark;
+    
+    li {
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+  }
+}
